@@ -1,18 +1,24 @@
+// REGISTER USER
 function registerUser() {
-    let name = document.getElementById("regName").value;
+
+    let firstName = document.getElementById("regFirstName").value;
+    let middleName = document.getElementById("regMiddleName").value;
+    let lastName = document.getElementById("regLastName").value;
     let email = document.getElementById("regEmail").value;
     let password = document.getElementById("regPassword").value;
 
-    if (name && email && password) {
-        localStorage.setItem("userEmail", email);
-        localStorage.setItem("userPassword", password);
-        alert("Registration successful!");
-        window.location.href = "login.html";
-    } else {
-        alert("Please fill all fields");
-    }
+    // Save in localStorage
+    localStorage.setItem("userFirstName", firstName);
+    localStorage.setItem("userMiddleName", middleName);
+    localStorage.setItem("userLastName", lastName);
+    localStorage.setItem("userEmail", email);
+    localStorage.setItem("userPassword", password);
+
+    alert("Registration successful!");
+    window.location.href = "login.html";
 }
 
+// LOGIN USER
 function loginUser() {
     let email = document.getElementById("loginEmail").value;
     let password = document.getElementById("loginPassword").value;
